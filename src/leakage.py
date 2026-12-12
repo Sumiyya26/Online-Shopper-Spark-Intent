@@ -57,6 +57,8 @@ res = {"with": (score(features, "roc_auc"), score(features, "f1_macro")),
 print(f"  with {SUSPECT}:    AUC {res['with'][0]:.3f}, f1_macro {res['with'][1]:.3f}")
 print(f"  without {SUSPECT}: AUC {res['without'][0]:.3f}, f1_macro {res['without'][1]:.3f}")
 
+top_feature, top_auc = max(single.items(), key=lambda kv: kv[1])
+
 lines = ["# Leakage check", "",
          "Done on the training rows only (the test rows were not touched).", "",
          "## Test 1: one feature at a time (5-fold ROC AUC)", "",
@@ -67,7 +69,14 @@ lines += ["", f"## Test 2: with and without {SUSPECT}", "",
           f"| all 17 | {res['with'][0]:.3f} | {res['with'][1]:.3f} |",
           f"| without {SUSPECT} | {res['without'][0]:.3f} | {res['without'][1]:.3f} |", "",
           "## Decision", "",
-          "WRITE YOUR DECISION HERE (see the lesson): which features were removed and why,",
-          "or that none was removed and how this was checked.", ""]
+          "No feature was removed for leakage. Leakage was checked in two ways on the",
+          "training rows only: (1) each of the 17 features alone, where no single feature",
+          f"reached 0.90 ROC AUC (the strongest was {top_feature} at {top_auc:.3f}); (2) all features",
+          "with and without PageValues.", "",
+          "PageValues is the one borderline feature. It is the average value of pages a",
+          "visitor saw before a purchase, so it is closely tied to the outcome and the",
+          "model depends on it strongly. We keep it in the main models because it is not",
+          "a perfect predictor and it is available for each session, but we report the",
+          "results without it as a sensitivity check and state the limitation in the report.", ""]
 open("docs/leakage_tests.md", "w", encoding="utf-8").write("\n".join(lines))
 print("\nsaved docs/leakage_tests.md")

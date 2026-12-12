@@ -33,5 +33,13 @@ Done on the training rows only (the test rows were not touched).
 
 ## Decision
 
-WRITE YOUR DECISION HERE (see the lesson): which features were removed and why,
-or that none was removed and how this was checked.
+No feature was removed for leakage. Leakage was checked in two ways on the
+training rows only: (1) each of the 17 features alone, where no single feature
+reached 0.90 ROC AUC (the strongest was PageValues at 0.857); (2) all features
+with and without PageValues.
+
+PageValues is the one borderline feature. It is the average value of pages a
+visitor saw before a purchase, so it is closely tied to the outcome and the
+model depends on it strongly. We keep it in the main models because it is not
+a perfect predictor and it is available for each session, but we report the
+results without it as a sensitivity check and state the limitation in the report.
