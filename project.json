@@ -1,0 +1,54 @@
+{
+  "title": "Predicting Online Purchase Intention from Session Behaviour: A Spark Pipeline with Bootstrap-Validated Model Comparison",
+  "group": [
+    {
+      "name": "Sumiyya Zahoor Ch",
+      "reg_id": "582325",
+      "programme": "MS Stats and DS",
+      "owns": [
+        "data and cleaning",
+        "spark pipeline",
+        "train/test split",
+        "spark plan",
+        "leakage check",
+        "reproducibility (run_all.py)"
+      ]
+    },
+    {
+      "name": "Iqra Ashraf",
+      "reg_id": "582608",
+      "programme": "MS Stats and DS",
+      "owns": [
+        "MLlib logistic regression",
+        "model tuning",
+        "evaluation",
+        "bootstrap intervals",
+        "model comparison"
+      ]
+    },
+    {
+      "name": "Masoom Fatima",
+      "reg_id": "581275",
+      "programme": "MS Stats and DS",
+      "owns": [
+        "EDA",
+        "decision tree model",
+        "majority baseline",
+        "report",
+        "slides",
+        "reflection"
+      ]
+    }
+  ],
+  "problem": "classification",
+  "target": "purchase",
+  "id_column": "row_id",
+  "primary_metric": "f1_macro",
+  "dataset": {
+    "file": "data/online_shoppers.csv",
+    "source": "UCI Machine Learning Repository, Online Shoppers Purchasing Intention Dataset (Sakar and Kastro, 2018), https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "rows": 12205,
+    "features": 17
+  },
+  "entry_point": "run_all.py"
+}

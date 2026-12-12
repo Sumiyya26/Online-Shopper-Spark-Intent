@@ -1,0 +1,12 @@
+.venv/
+.venv311/
+.vscode/
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+gate/
+*.zip
+data/online+shoppers+purchasing+intention+dataset/
